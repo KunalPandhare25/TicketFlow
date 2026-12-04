@@ -298,9 +298,82 @@ CLIENT_URL=https://ticket-flow-xi.vercel.app
 
 Set private backend environment variables directly in Render. Render supplies the server port. The frontend's SPA rewrite configuration supports direct navigation and page refreshes on React Router routes.
 
-## Screenshots
+## Application Showcase
 
-Application screenshots will be added here, including the login page, user dashboard, ticket management, administrator dashboard, analytics and notifications.
+![TicketFlow Studio](screenshots/register.png)
+
+<details>
+<summary><b>01. Authentication</b></summary>
+
+![Login](screenshots/login.png)
+
+</details>
+
+<details>
+<summary><b>02. User Dashboard</b></summary>
+
+### Dark Mode
+
+![Dark Mode](screenshots/user-dashboard-dark.jpeg)
+
+### Light Mode
+
+![Light Mode](screenshots/user-dashboard-light.jpeg)
+
+</details>
+
+<details>
+<summary><b>03. Smart Ticket Creation</b></summary>
+
+![Create Ticket](screenshots/create-ticket.jpeg)
+
+</details>
+
+<details>
+<summary><b>04. Ticket Management & SLA Tracking</b></summary>
+
+### My Tickets
+
+![My Tickets](screenshots/my-tickets.jpeg)
+
+### Ticket Details
+
+![Ticket Details](screenshots/ticket-details.jpeg)
+
+</details>
+
+<details>
+<summary><b>05. Administrator Workspace</b></summary>
+
+### Admin Dashboard
+
+![Admin Dashboard](screenshots/admin-dashboard.jpeg)
+
+### All Tickets
+
+![All Tickets](screenshots/admin-tickets.jpeg)
+
+### Ticket Administration
+
+![Ticket Administration](screenshots/admin-ticket-detail.jpeg)
+
+</details>
+
+<details>
+<summary><b>06. Advanced Analytics</b></summary>
+
+![Analytics](screenshots/analytics.jpeg)
+
+</details>
+
+<details>
+<summary><b>07. Notification Centre</b></summary>
+
+![Notifications](screenshots/notifications.jpeg)
+
+</details>
+
+[Explore Live Application](https://ticket-flow-xi.vercel.app/)
 
 ## Project Status
 
