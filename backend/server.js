@@ -22,6 +22,11 @@ dotenv.config();
 
 const app = express();
 
+// Trust reverse proxy in production
+if (process.env.NODE_ENV === "production") {
+    app.set("trust proxy", 1);
+}
+
 // Security middleware
 app.use(helmet());
 
@@ -141,7 +146,7 @@ const startServer = async () => {
     // Initialize notification listeners
     initializeNotificationListeners();
 
-    app.listen(PORT, () => {
+    app.listen(PORT, "0.0.0.0", () => {
         console.log(
             `TicketFlow server running on port ${PORT}`
         );
@@ -151,4 +156,7 @@ const startServer = async () => {
     });
 };
 
-startServer();
+startServer().catch((error) => {
+    console.error("Server startup failed:", error.message);
+    process.exit(1);
+});
