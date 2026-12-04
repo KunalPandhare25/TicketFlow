@@ -1,0 +1,361 @@
+
+/* Banner background */
+.admin-welcome-banner {
+    background: linear-gradient(
+        115deg,
+        #110d24 0%,
+        #1c1234 60%,
+        #291745 100%
+    );
+}
+
+.admin-banner-glow {
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(65px);
+    animation: adminGlow 7s ease-in-out infinite;
+}
+
+.admin-banner-glow-one {
+    width: 320px;
+    height: 320px;
+    right: -60px;
+    top: -140px;
+    background: rgba(124, 58, 237, 0.25);
+}
+
+.admin-banner-glow-two {
+    width: 240px;
+    height: 240px;
+    left: 25%;
+    bottom: -160px;
+    background: rgba(99, 102, 241, 0.18);
+    animation-delay: -3s;
+}
+
+/* Subtle background grid */
+.admin-banner-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(
+            rgba(167, 139, 250, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(167, 139, 250, 0.035) 1px,
+            transparent 1px
+        );
+    background-size: 32px 32px;
+    mask-image: linear-gradient(
+        to left,
+        black,
+        transparent 85%
+    );
+}
+
+/* Content entrance */
+.admin-banner-content {
+    animation: adminContentEnter 0.65s ease-out both;
+}
+
+/* 3D perspective */
+.admin-banner-perspective {
+    perspective: 900px;
+}
+
+.admin-banner-scene {
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform:
+        rotateX(var(--rotate-x))
+        rotateY(var(--rotate-y));
+    transition: transform 0.2s ease-out;
+}
+
+/* Animated orbit rings */
+.admin-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.admin-orbit-one {
+    width: 190px;
+    height: 190px;
+    margin: -95px;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    transform: rotateX(60deg) rotateZ(-25deg);
+}
+
+.admin-orbit-two {
+    width: 230px;
+    height: 230px;
+    margin: -115px;
+    border: 1px dashed rgba(167, 139, 250, 0.28);
+    animation: adminOrbit 25s linear infinite;
+}
+
+.admin-orbit-three {
+    width: 150px;
+    height: 150px;
+    margin: -75px;
+    border: 1px solid rgba(167, 139, 250, 0.18);
+    transform: rotateY(35deg) rotateX(25deg);
+}
+
+/* Main 3D ticket */
+.admin-floating-ticket {
+    position: absolute;
+    top: 49px;
+    left: calc(50% - 59px);
+    width: 118px;
+    height: 118px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 3;
+    border-radius: 28px;
+    border: 1px solid rgba(216, 180, 254, 0.7);
+    background: linear-gradient(
+        145deg,
+        #a78bfa,
+        #7545ee 48%,
+        #4c1d95
+    );
+    box-shadow:
+        4px 6px 0 #592bb0,
+        7px 10px 0 #452078,
+        10px 20px 35px rgba(0, 0, 0, 0.4),
+        inset 0 1px 12px rgba(255, 255, 255, 0.2);
+    animation: adminTicketFloat 4.5s ease-in-out infinite;
+}
+
+/* Animated surface reflection */
+.admin-ticket-shine {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(255, 255, 255, 0.17) 48%,
+        transparent 70%
+    );
+    transform: translateX(-120%);
+    animation: adminTicketShine 6s ease-in-out infinite;
+}
+
+/* Floating analytics and security cards */
+.admin-floating-analytics,
+.admin-floating-shield {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 53px;
+    height: 53px;
+    border-radius: 15px;
+    z-index: 4;
+    box-shadow:
+        3px 5px 0 rgba(15, 8, 35, 0.7),
+        0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.admin-floating-analytics {
+    top: 25px;
+    left: 28px;
+    color: #c4b5fd;
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    background: linear-gradient(
+        145deg,
+        #55428c,
+        #302151
+    );
+    animation: adminSmallFloat 5s ease-in-out infinite;
+    animation-delay: -1.5s;
+}
+
+.admin-floating-shield {
+    right: 25px;
+    bottom: 32px;
+    color: #86efac;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    background: linear-gradient(
+        145deg,
+        #225d4b,
+        #12372c
+    );
+    animation: adminSmallFloat 4.5s ease-in-out infinite;
+}
+
+/* Floating particles */
+.admin-particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #c4b5fd;
+    box-shadow: 0 0 12px #a78bfa;
+    animation: adminParticleFloat 4s ease-in-out infinite;
+}
+
+.admin-particle-one {
+    top: 23px;
+    right: 42px;
+}
+
+.admin-particle-two {
+    bottom: 40px;
+    left: 44px;
+    animation-delay: -1.5s;
+}
+
+.admin-particle-three {
+    top: 48%;
+    right: 12px;
+    width: 3px;
+    height: 3px;
+    animation-delay: -2.5s;
+}
+
+/* Floating illustration shadow */
+.admin-floating-shadow {
+    position: absolute;
+    bottom: 10px;
+    left: calc(50% - 65px);
+    width: 130px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.2);
+    filter: blur(12px);
+    animation: adminShadow 4.5s ease-in-out infinite;
+}
+
+/* Animation keyframes */
+@keyframes adminTicketFloat {
+    0%,
+    100% {
+        transform:
+            translateY(0)
+            rotate(-9deg)
+            translateZ(25px);
+    }
+
+    50% {
+        transform:
+            translateY(-14px)
+            rotate(-3deg)
+            translateZ(35px);
+    }
+}
+
+@keyframes adminSmallFloat {
+    0%,
+    100% {
+        transform: translateY(0) rotate(8deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(1deg);
+    }
+}
+
+@keyframes adminOrbit {
+    from {
+        transform: rotateX(60deg) rotateZ(0deg);
+    }
+
+    to {
+        transform: rotateX(60deg) rotateZ(360deg);
+    }
+}
+
+@keyframes adminTicketShine {
+    0%,
+    25% {
+        transform: translateX(-120%);
+    }
+
+    65%,
+    100% {
+        transform: translateX(120%);
+    }
+}
+
+@keyframes adminGlow {
+    0%,
+    100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(1.15);
+    }
+}
+
+@keyframes adminParticleFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translateY(-12px);
+        opacity: 1;
+    }
+}
+
+@keyframes adminShadow {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: scale(0.8);
+        opacity: 0.35;
+    }
+}
+
+@keyframes adminContentEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .admin-welcome-banner *,
+    .admin-welcome-banner *::before,
+    .admin-welcome-banner *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .admin-banner-scene {
+        transform: none !important;
+    }
+}
