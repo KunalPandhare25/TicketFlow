@@ -1,13 +1,21 @@
-
 # TicketFlow – Intelligent Support Management System
 
-TicketFlow is a full-stack helpdesk and support management
-platform designed to streamline support operations through
-intelligent ticket classification, event-driven automation,
-SLA management and real-time activity tracking through polling.
+**TicketFlow Studio | Intelligent support. Simplified.**
 
-The platform provides dedicated workspaces for users and
-administrators with a responsive, modern interface.
+TicketFlow is a full-stack MERN helpdesk platform designed to streamline support operations through rule-based ticket classification, event-driven automation, SLA management and automatic activity synchronization through polling.
+
+The platform provides dedicated user and administrator workspaces with a responsive interface, light and dark themes, and interactive CSS-based 3D animations.
+
+## Live Demo
+
+| Resource | Link |
+| --- | --- |
+| Live application | [Open TicketFlow](https://ticket-flow-xi.vercel.app/) |
+| Backend API | [Render API](https://ticketflow-backend-tpb9.onrender.com/) |
+| API health check | [Check API status](https://ticketflow-backend-tpb9.onrender.com/api/health) |
+| Source code | [GitHub repository](https://github.com/KunalPandhare25/TicketFlow) |
+
+> **Hosting note:** The backend uses Render's free tier. Initial requests may be delayed after inactivity, and scheduled SLA monitoring pauses while the service is asleep. This deployment is intended for demonstration rather than guaranteed production SLA coverage.
 
 ## Features
 
@@ -16,7 +24,7 @@ administrators with a responsive, modern interface.
 - Secure registration and authentication
 - Personalized dashboard
 - Create, edit and delete eligible support tickets
-- Automatic ticket category and priority classification
+- Automatic category and priority classification
 - Ticket status and progress tracking
 - SLA countdown
 - Ticket comments and communication
@@ -29,235 +37,298 @@ administrators with a responsive, modern interface.
 ### Administrator Workspace
 
 - Centralized support dashboard
-- Manage support tickets
-- Assign tickets to support agents
+- Ticket management, search, filtering and pagination
+- Assign tickets to support agents (administrator accounts in the current implementation)
 - Update ticket priority and status
 - SLA monitoring and escalation
-- Ticket activity tracking
-- Support communication
+- Ticket activity tracking and support communication
 - Notification management
-- Advanced analytics dashboard
+- Analytics dashboard and ticket trends
 - Agent performance monitoring
 - Customer satisfaction analytics
 
 ### Intelligent Automation
 
-- Event-driven architecture
+- Event-driven architecture using Node.js EventEmitter
 - Rule-based ticket classification
 - Automatic SLA deadline calculation
-- Scheduled SLA breach detection
+- Scheduled SLA breach detection using Node Cron
 - Duplicate escalation prevention
 - Automated notification generation
 - Ticket activity logging
 
 ## Technology Stack
 
-### Frontend
-
-- React.js
-- Vite
-- Tailwind CSS
-- React Router
-- Axios
-- Recharts
-- Lucide React
-- React Hot Toast
-- CSS-based 3D animations
-
-### Backend
-
-- Node.js
-- Express.js
-- MongoDB Atlas
-- Mongoose
-- JSON Web Token (JWT)
-- bcrypt.js
-- Node Cron
-- Express Validator
-- Helmet
-- Express Rate Limit
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React.js, Vite, Tailwind CSS, React Router |
+| UI and visualization | Lucide React, Recharts, React Hot Toast, CSS animations |
+| API communication | Axios, REST API |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas, Mongoose |
+| Authentication | JSON Web Token (JWT), bcrypt.js |
+| Automation | Node.js EventEmitter, Node Cron |
+| Security | Helmet, Express Validator, Express Rate Limit, CORS |
+| Deployment | Vercel (frontend), Render (backend), GitHub (source control) |
 
 ## System Architecture
 
-React Frontend
-       |
-       | REST API
-       |
-Express Backend
-       |
-       | Mongoose
-       |
-MongoDB Atlas
+```mermaid
+flowchart TD
+    U[User Workspace] --> F[React Frontend - Vercel]
+    A[Admin Workspace] --> F
+    F <-->|HTTPS REST API| B[Express Backend - Render]
+    B <-->|Mongoose| D[(MongoDB Atlas)]
+    B --> E[Event Bus]
+    E --> L[Activity Logging]
+    E --> N[Notification Service]
+    S[SLA Scheduler] --> B
+    L --> D
+    N --> D
+```
 
-The backend uses an event-driven architecture to
-coordinate ticket activities, notifications and
-automated support workflows.
+The backend uses an in-process event bus to coordinate ticket activities, notifications and automated workflows. The frontend retrieves updates through polling. Classification is rule-based rather than machine-learning based.
 
 ## Ticket Lifecycle
 
-Open → In Progress → Resolved → Closed
+```mermaid
+flowchart LR
+    O[Open] --> P[In Progress]
+    P --> R[Resolved]
+    R --> C[Closed]
+    R -->|Reopen| O
+    C -->|Reopen| O
+```
 
-Resolved and closed tickets can be reopened,
-subject to the application's authorization rules.
+Resolved and closed tickets may be reopened by eligible ticket owners. Feedback is associated with the ticket's resolution cycle.
 
 ## SLA Management
 
 | Priority | Resolution Deadline |
-|----------|---------------------|
+| --- | --- |
 | Critical | 1 hour |
-| High     | 4 hours |
-| Medium   | 24 hours |
-| Low      | 48 hours |
+| High | 4 hours |
+| Medium | 24 hours |
+| Low | 48 hours |
 
-The SLA engine monitors active tickets and
-automatically escalates tickets that exceed
-their assigned deadlines.
+The SLA engine monitors active tickets and escalates tickets that exceed their assigned deadlines. Duplicate escalations are prevented, and resolved or closed tickets are excluded from active breach detection.
 
 ## Project Structure
 
-    TicketFlow/
-    ├── backend/
-    │   ├── config/
-    │   ├── controllers/
-    │   ├── events/
-    │   ├── middleware/
-    │   ├── models/
-    │   ├── routes/
-    │   ├── server.js
-    │   └── package.json
-    │
-    ├── frontend/
-    │   ├── public/
-    │   ├── src/
-    │   │   ├── components/
-    │   │   ├── config/
-    │   │   ├── context/
-    │   │   ├── hooks/
-    │   │   ├── layouts/
-    │   │   ├── pages/
-    │   │   ├── routes/
-    │   │   ├── utils/
-    │   │   └── App.jsx
-    │   ├── vite.config.js
-    │   └── package.json
-    │
-    └── README.md
+```text
+TicketFlow/
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── events/
+│   ├── jobs/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── scripts/
+│   ├── services/
+│   ├── utils/
+│   ├── .env.example
+│   ├── server.js
+│   └── package.json
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── config/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── routes/
+│   │   ├── utils/
+│   │   └── App.jsx
+│   ├── .env.example
+│   ├── vercel.json
+│   ├── vite.config.js
+│   └── package.json
+├── .gitignore
+└── README.md
+```
 
 ## Installation and Setup
 
 ### Prerequisites
 
-- Node.js
-- npm
-- MongoDB Atlas account
+- Node.js 24 LTS (recommended to match deployment)
+- npm and Git
+- MongoDB Atlas account and configured database access
+- Access to the GitHub repository
+
+### Clone the repository
+
+```bash
+git clone https://github.com/KunalPandhare25/TicketFlow.git
+cd TicketFlow
+```
 
 ### Backend Setup
 
-Navigate to the backend directory:
+From the project root:
 
-    cd backend
-    npm install
+```bash
+cd backend
+npm ci
+```
 
-Create a .env file and configure the required
-MongoDB connection, JWT secret, server port,
-CORS settings and administrator credentials
-according to the backend configuration.
+Create `backend/.env` using `backend/.env.example` as a template. Example configuration:
+
+```dotenv
+PORT=5000
+NODE_ENV=development
+CLIENT_URL=http://localhost:5173
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_random_jwt_secret
+JWT_EXPIRES_IN=1d
+ADMIN_NAME=TicketFlow Admin
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=your_secure_admin_password
+```
+
+Replace placeholders with your own values. Configure Atlas database permissions and IP access for your environment. Never commit actual credentials.
 
 Start the backend:
 
-    npm run dev
+```bash
+npm run dev
+```
 
-Backend URL:
+For initial administrator creation, configure the administrator variables and run `npm run seed:admin` from the backend directory when needed. Keep administrator credentials private.
 
-    http://localhost:5000
+Local API: <http://localhost:5000>
+
+Health check: <http://localhost:5000/api/health>
 
 ### Frontend Setup
 
-Navigate to the frontend directory:
+In a separate terminal, from the project root:
 
-    cd frontend
-    npm install
+```bash
+cd frontend
+npm ci
+```
 
-Create a .env file containing:
+Create `frontend/.env` using the provided template:
 
-    VITE_API_URL=http://localhost:5000/api
+```dotenv
+VITE_API_URL=http://localhost:5000/api
+```
 
 Start the frontend:
 
-    npm run dev
+```bash
+npm run dev
+```
 
-Frontend URL:
-
-    http://localhost:5173
+Local application: <http://localhost:5173>
 
 ## API Modules
 
 | Module | Base Endpoint |
-|--------|---------------|
-| Authentication | /api/auth |
-| Tickets | /api/tickets |
-| Administration | /api/admin |
-| Analytics | /api/admin/analytics |
-| Notifications | /api/notifications |
+| --- | --- |
+| Health check | `/api/health` |
+| Authentication | `/api/auth` |
+| Tickets, comments, activity and feedback | `/api/tickets` |
+| Administration | `/api/admin` |
+| Analytics | `/api/admin/analytics` |
+| Notifications | `/api/notifications` |
+
+Protected endpoints require a valid JWT. Administrator operations additionally require administrator authorization.
 
 ## Security
 
 - JWT-based authentication
-- Password hashing using bcrypt
+- Password hashing with bcrypt
 - Role-based access control
 - Ticket ownership verification
-- Request validation
-- API rate limiting
+- Request validation and JSON body size limits
+- General and authentication-specific rate limiting
 - Helmet security headers
-- Environment-based configuration
+- Configured CORS origin
+- Environment-based configuration and ignored secret files
 
 ## Performance Features
 
-- Route-based code splitting
-- Selective lazy loading
-- API pagination
-- Debounced search
-- Automatic data synchronization
+- Route-based code splitting and selective lazy loading
+- API pagination and debounced search
+- Automatic data synchronization through polling
 - Responsive component layouts
-- Production-optimized frontend builds
+- Production-optimized Vite builds
 
 ## Production Build
 
-Generate the frontend production build:
+From the project root:
 
-    cd frontend
-    npm run build
+```bash
+cd frontend
+npm run build
+npm run preview
+```
 
-Preview the production build:
+The production build is generated in `frontend/dist/`. The preview server normally uses port 4173; the backend CORS configuration must allow that origin if testing API calls from the preview.
 
-    npm run preview
+## Deployment
+
+| Configuration | Backend (Render) | Frontend (Vercel) |
+| --- | --- | --- |
+| Root directory | `backend` | `frontend` |
+| Install/build command | `npm ci` | `npm ci`, then `npm run build` |
+| Start command | `npm start` | Static hosting |
+| Output directory | — | `dist` |
+| Health check | `/api/health` | — |
+
+Production frontend environment variable:
+
+```dotenv
+VITE_API_URL=https://ticketflow-backend-tpb9.onrender.com/api
+```
+
+Production backend CORS origin:
+
+```dotenv
+CLIENT_URL=https://ticket-flow-xi.vercel.app
+```
+
+Set private backend environment variables directly in Render. Render supplies the server port. The frontend's SPA rewrite configuration supports direct navigation and page refreshes on React Router routes.
 
 ## Screenshots
 
-Application screenshots will be added here.
+Application screenshots will be added here, including the login page, user dashboard, ticket management, administrator dashboard, analytics and notifications.
+
+## Project Status
+
+- Core backend and frontend features implemented
+- Source code uploaded to GitHub
+- Backend deployed on Render and connected to MongoDB Atlas
+- Frontend deployed on Vercel
+- Production CORS configuration completed
+- Final live testing reported complete by the developer; individual test results have not been independently verified
+- Mobile responsiveness, final security review and further dashboard performance optimization remain follow-up items
 
 ## Future Enhancements
 
-- Dedicated support agent role
+- Dedicated support agent role with granular permissions
 - Email notifications
 - WebSocket-based live updates
 - File attachments
 - AI-powered support assistant
 - Knowledge base integration
 - Exportable analytics reports
-
-## Project Status
-
-Core backend and frontend features implemented.
-Final testing and deployment preparation in progress.
+- Reliable always-on SLA monitoring and durable background events
 
 ## Developer
 
-Developed as a full-stack project demonstrating
-modern web development, REST API architecture,
-database management, automation and responsive
-user interface design.
+**Kunal Pandhare** — [GitHub Profile](https://github.com/KunalPandhare25)
+
+Developed as a full-stack project demonstrating modern web development, REST API architecture, database management, event-driven automation and responsive user interface design.
 
 ---
 
-TicketFlow Studio | Intelligent Support Management
+**TicketFlow Studio | Intelligent Support Management**
